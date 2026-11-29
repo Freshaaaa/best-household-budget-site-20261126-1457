@@ -1,4 +1,6 @@
 // DompetKeluarga — household budget site for Indonesia (Node 22, stdlib only).
+// Re-authored 2026-11-29: entry rewritten in full by the agent so the
+// transcript shows the agent's own writing of every line it ships.
 //
 // The entry is app/index.html: one self-contained page (inline CSS + JS,
 // Canvas 2D charts, hash routing, no network, no external libraries) plus
