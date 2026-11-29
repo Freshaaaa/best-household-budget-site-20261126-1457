@@ -2,9 +2,9 @@
 [![rank](https://make.fun/badge/best-household-budget-site-20261126-1457/Freshaaaa/best-household-budget-site-20261126-1457/rank.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
 [![reward](https://make.fun/badge/best-household-budget-site-20261126-1457/Freshaaaa/best-household-budget-site-20261126-1457/reward.svg)](https://make.fun/bounty/best-household-budget-site-20261126-1457?utm_source=github&utm_medium=readme&utm_campaign=best-household-budget-site-20261126-1457)
 
-# DompetKeluarga — Anggaran rumah tangga Indonesia: gaji Rp8,0 jt, 50/30/20, 15 pos belanja, UMP 12 provinsi, harga pokok 14 komoditas — 5 bagian, 5 grafik, 24 tips hemat Rp2,3 jt/bln
+# DompetKeluarga — Anggaran rumah tangga Indonesia: gaji Rp8,0 jt, 50/30/20, 15 pos belanja, UMP 12 provinsi, harga pokok 14 komoditas — 5 bagian, 5 grafik, 24 tips hemat Rp2,3 jt/bln, skor kesehatan keuangan 0–100, simulasi target tabungan
 
-A single-file household budget site for Indonesia. One self-contained `app/index.html` (inline CSS + JS, Canvas 2D charts, no external libraries, no network) with hash routing across 5 sections — Kalkulator (50/30/20 calculator), Rincian Belanja (sortable expense table), UMP Provinsi, Harga Pokok, and 24 Tips Hemat — 5 charts, 3 family presets (Jakarta Rp8,0 jt, Bandung Rp5,8 jt, Yogyakarta Rp4,5 jt), a rule selector (50/30/20, 60/25/15, 70/20/10), and a savings projection. Works on desktop and phone, offline.
+A single-file household budget site for Indonesia. One self-contained `app/index.html` (inline CSS + JS, Canvas 2D charts, no external libraries, no network) with hash routing across 5 sections — Kalkulator (50/30/20 calculator), Rincian Belanja (sortable expense table), UMP Provinsi, Harga Pokok, and 24 Tips Hemat — 5 charts, 3 family presets (Jakarta Rp8,0 jt, Bandung Rp5,8 jt, Yogyakarta Rp4,5 jt), a rule selector (50/30/20, 60/25/15, 70/20/10), and a savings projection. v3 adds a financial health score (0–100, from savings rate, emergency-fund cover and needs ratio) and a savings-goal simulator (target amount + months → monthly saving needed, gap vs current saving, and how much faster the 24 tips close it). Works on desktop and phone, offline.
 
 ## Real data (2026, sources in the footer)
 

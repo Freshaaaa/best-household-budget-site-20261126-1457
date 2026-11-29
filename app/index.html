@@ -188,6 +188,10 @@ header h1{font-size:28px!important}
 <div class="card"><h3>Proyeksi tabungan 12 bulan</h3><canvas id="lineSave" width="520" height="260"></canvas><p class="note" id="saveProj">Menabung Rp1,0 jt/bln: Rp12,0 jt dalam 12 bulan, Rp60,0 jt dalam 5 tahun (tanpa bunga).</p></div>
 <div class="card"><h3>Dana darurat: berapa bulan tertutup?</h3><div class="v" id="emergMonths" style="font-size:34px;font-weight:800;color:var(--green)">2,1 bulan</div><p class="note">Target dana darurat: 3–6 bulan belanja kebutuhan (Rp5,65 jt/bln → Rp17,0–33,9 jt). Dana darurat saat ini Rp500 rb/bln; dengan laju ini target 3 bulan tercapai dalam 34 bulan. Naikkan ke Rp1 jt/bln dan target tercapai dalam 17 bulan.</p><p class="note" id="emergNote"></p></div>
 </div>
+<div class="grid2">
+<div class="card"><h3>Skor kesehatan keuangan — 0 sampai 100</h3><div style="display:flex;align-items:baseline;gap:12px"><div id="healthScore" style="font-size:44px;font-weight:800;color:var(--green)">62</div><div id="healthLabel" style="font-size:16px;font-weight:700;color:var(--green)">Cukup — perbaiki tabungan</div></div><div style="background:#e5e7eb;border-radius:8px;height:14px;margin:8px 0;overflow:hidden"><div id="healthBar" style="background:var(--green);height:14px;width:62%"></div></div><p class="note" id="healthDetail">Tabungan 12,5% dari penghasilan (target 20%) • Dana darurat 2,1 bulan dari 3 bulan target • Kebutuhan 70,6% (target 50%). Naikkan tabungan ke 20% untuk skor 80+.</p></div>
+<div class="card"><h3>Simulasi target tabungan</h3><p style="font-size:14px">Saya mau menabung <input id="goalAmt" class="num" type="number" min="0" step="500000" value="12000000"> dalam <input id="goalMonths" class="num" type="number" min="1" max="120" step="1" value="12" style="width:70px"> bulan.</p><div style="font-size:15px;margin-top:8px">Perlu <b id="goalNeed" style="color:var(--green)">Rp1,0 jt/bln</b> • Saat ini menabung <b id="goalNow">Rp1,0 jt/bln</b> • <span id="goalVerdict">Tercapai — tepat sasaran.</span></div><p class="note" id="goalTips">Dengan 24 tips hemat (potensi Rp2,33 jt/bln), target ini tercapai 2,3× lebih cepat — 6 bulan kalau semua tips jalan.</p></div>
+</div>
 </section>
 
 <section class="page" id="page-kategori">
@@ -320,7 +324,27 @@ const emerg=s.needs*3;$('emergMonths').textContent=s.needs>0?(s.save*12/s.needs)
 $('emergNote').textContent='Dana darurat target 3 bulan: '+fmt(emerg)+'. Dengan tabungan '+fmt(s.save)+'/bln, target tercapai dalam '+Math.ceil(emerg/Math.max(s.save,1))+' bulan.';
 $('umpMath').textContent='Keluarga contoh butuh dana darurat '+fmt(s.needs*3)+' (3 × '+fmt(s.needs)+' kebutuhan). Itu = '+(s.needs*3/5729876).toFixed(1)+'× UMP Jakarta, atau '+(s.needs*3/2317601).toFixed(1)+'× UMP Jawa Barat.';
 drawDonut();drawBars('barTarget',['Kebutuhan','Keinginan','Tabungan'],[np,wp,sp],[rp.needs,rp.wants,rp.save],'%');drawLine();drawUMP();drawBasket();
-renderExp();renderUMP();renderPrices();renderTips();}
+renderExp();renderUMP();renderPrices();renderTips();renderHealth();renderGoal();}
+function renderHealth(){const s=sums(),inc=state.income||1,rp=ruleParts();
+const saveRate=s.save/inc*100,needsRate=s.needs/inc*100;
+const pSave=Math.min(40,saveRate/rp.save*40);
+const emergMonths=s.needs>0?s.save*12/s.needs:0;
+const pEmerg=Math.min(30,emergMonths/3*30);
+const pNeeds=Math.max(0,30-Math.max(0,needsRate-rp.needs)/rp.needs*30);
+const score=Math.round(pSave+pEmerg+pNeeds);
+const lbl=score>=80?'Sehat — pertahankan':score>=60?'Cukup — perbaiki tabungan':score>=40?'Rentan — potong kebutuhan':'Kritis — segera atur ulang';
+const col=score>=80?'#166534':score>=60?'#15803d':score>=40?'#ea580c':'#b91c1c';
+$('healthScore').textContent=score;$('healthScore').style.color=col;
+$('healthLabel').textContent=lbl;$('healthLabel').style.color=col;
+$('healthBar').style.width=score+'%';$('healthBar').style.background=col;
+$('healthDetail').textContent='Tabungan '+saveRate.toFixed(1)+'% dari penghasilan (target '+rp.save+'%) • Dana darurat '+emergMonths.toFixed(1)+' bulan dari 3 bulan target • Kebutuhan '+needsRate.toFixed(1)+'% (target '+rp.needs+'%). '+(score>=80?'Semua target tercapai — pertahankan ritme ini.':'Naikkan tabungan ke '+rp.save+'% untuk skor 80+.');}
+function renderGoal(){const s=sums();const amt=Math.max(0,Number($('goalAmt').value)||0);const mo=Math.max(1,Number($('goalMonths').value)||1);
+const need=amt/mo;const now=s.save;const gap=need-now;
+$('goalNeed').textContent=fmtShort(need)+'/bln';$('goalNow').textContent=fmtShort(now)+'/bln';
+$('goalVerdict').textContent=gap<=0?'Tercapai — tepat sasaran.':'Kurang '+fmtShort(gap)+'/bln — tutup dari tips hemat di bawah.';
+const tipsTotal=TIPS.reduce((a,t)=>a+t.s,0);
+const fastMo=now+tipsTotal>0?Math.ceil(amt/(now+tipsTotal)):mo;
+$('goalTips').textContent='Dengan 24 tips hemat (potensi '+fmt(tipsTotal)+'/bln), target ini tercapai dalam '+fastMo+' bulan kalau semua tips jalan — vs '+mo+' bulan tanpa tips.';}
 let expSort={k:'amt',dir:-1},umpSort={k:'ump',dir:-1},priceSort={k:'cost',dir:-1};
 function renderExp(){const q=($('q').value||'').toLowerCase(),cf=$('catFilter').value;let rows=ITEMS.map(it=>({it,v:state.exp[it.id]||0})).filter(r=>(!q||r.it.name.toLowerCase().includes(q))&&(!cf||r.it.cat===cf));
 rows.sort((a,b)=>{const k=expSort.k;let av=k==='amt'?a.v:k==='pct'?a.v/state.income:k==='cat'?a.it.cat:a.it.name;let bv=k==='amt'?b.v:k==='pct'?b.v/state.income:k==='cat'?b.it.cat:b.it.name;return(av<bv?-1:av>bv?1:0)*expSort.dir});
@@ -345,6 +369,7 @@ if(page==='kalkulator'||page==='provinsi'||page==='harga')renderAll()}
 $('preset').addEventListener('change',e=>{state.preset=e.target.value;state.income=PRESETS[state.preset].income;state.exp={...PRESETS[state.preset].exp};$('income').value=state.income;renderAll()});
 $('income').addEventListener('change',e=>{state.income=Math.max(0,Number(e.target.value)||0);renderAll()});
 $('rule').addEventListener('change',renderAll);
+$('goalAmt').addEventListener('change',renderGoal);$('goalMonths').addEventListener('change',renderGoal);
 $('resetBtn').addEventListener('click',()=>{state.income=PRESETS[state.preset].income;state.exp={...PRESETS[state.preset].exp};$('income').value=state.income;renderAll()});
 $('q').addEventListener('input',renderExp);$('catFilter').addEventListener('change',renderExp);
 sortHandler('expTable',expSort,renderExp);sortHandler('umpTable',umpSort,renderUMP);sortHandler('priceTable',priceSort,renderPrices);
